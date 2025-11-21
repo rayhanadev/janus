@@ -1,36 +1,7 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Janus
 
-## Getting Started
+This project is inspired in some ways by the modality introduced by [Poke](https://poke.com/) to interact with and communicate with agents. I love the flexibility of Poke through iMessage and it's simple architecture, but I want to move away from using my phone and texting.
 
-First, run the development server:
+Along similar lines, I write a lot and often keep to-do lists in my notebook. There are many cases where I end up with a backlog of tasks that I haven't completed, but agents could very easily help me with them (drafting emails, scheduling meetings, etc.).
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Putting two and two together, I want to endeavor to create a system that allows me to interact with agents in a more natural and flexible way, bridging some form of physical and digital communication. I also want to explore ways of improving the architecture and performance of agentic systems, and to develop a more robust and scalable framework for building and deploying agents and tools.

@@ -4,7 +4,10 @@ import { withWorkflow } from "workflow/next";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-    reactCompiler: true,
+    typedRoutes: true,
+    experimental: {
+        serverSourceMaps: true,
+    },
 };
 
 export default withWorkflow(nextConfig);
