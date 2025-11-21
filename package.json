@@ -14,6 +14,7 @@
         "db:migrate": "drizzle-kit migrate"
     },
     "dependencies": {
+        "@hono/zod-validator": "^0.7.5",
         "@neondatabase/serverless": "^1.0.2",
         "@rivetkit/next-js": "^2.0.23",
         "@t3-oss/env-nextjs": "^0.13.8",
@@ -23,6 +24,7 @@
         "clsx": "^2.1.1",
         "drizzle-orm": "^0.44.7",
         "googleapis": "^166.0.0",
+        "hono": "^4.10.6",
         "lucide-react": "^0.554.0",
         "next": "15.5.4",
         "react": "19.2.0",
