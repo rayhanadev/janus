@@ -1,5 +1,6 @@
 import { createClient } from "rivetkit/client";
 import * as z from "zod";
+import { getWorkflowMetadata } from "workflow";
 import { ocr } from "@/agents/utils/ocr";
 import { DAG, JSONGraph } from "@/lib/dag";
 import type { registry } from "@/actors/registry";
@@ -30,7 +31,15 @@ export async function ingest({
 
     const tasks = await extractTasksFromImage(imageUrl);
     const graph = await convertTaskListToDag(tasks);
-    await handoffToOrchestrationAgent(userId, graph);
+
+    const metadata = getWorkflowMetadata();
+    const workflowId = metadata.workflowRunId;
+
+    await handoffToOrchestrationAgent({
+        userId,
+        workflowId,
+        graph,
+    });
 
     return { success: true };
 }
@@ -132,12 +141,21 @@ async function convertTaskListToDag(tasks: Task[]) {
     return dag.toJSON();
 }
 
-async function handoffToOrchestrationAgent(
-    userId: string,
-    graph: JSONGraph<string, TaskMetadata>,
-) {
+async function handoffToOrchestrationAgent({
+    userId,
+    workflowId,
+    graph,
+}: {
+    userId: string;
+    workflowId: string;
+    graph: JSONGraph<string, TaskMetadata>;
+}) {
     "use step";
     const client = createClient<typeof registry>(env.BETTER_AUTH_URL);
-    const orchestrator = await client.orchestrator.create();
-    await orchestrator.handoff(graph);
+    const orchestrator = await client.orchestrator.create(workflowId, {
+        input: {
+            graph,
+            userId,
+        },
+    });
 }
