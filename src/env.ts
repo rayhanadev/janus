@@ -15,6 +15,8 @@ export const env = createEnv({
         MICROSOFT_CLIENT_SECRET: z.string().min(1),
         NODE_ENV: z.string().default("development"),
         REDIS_URL: z.url(),
+        S2_ACCESS_TOKEN: z.string().min(1),
+        SUPERMEMORY_API_KEY: z.string().min(1),
     },
     client: {
         NEXT_PUBLIC_RIVET_ENDPOINT: z.url(),

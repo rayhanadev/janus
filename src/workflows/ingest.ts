@@ -44,16 +44,16 @@ export async function ingest({
     return { success: true };
 }
 
-const INGEST_OCR_PROMPT = `Please analyze the provided image and extract all tasks along with their relationships. For each task you identify, include:
+const INGEST_OCR_PROMPT = `Extract all tasks and their dependencies from the provided image. For each task you identify, include:
 
 * **ID**
-* **Type** (e.g., task, subtask, milestone, etc.)
-* **Text/Label**
+* **Type**
+* **Text**
 * **Completion Status**
 * **Dependencies** – tasks that must be finished before this task can begin
 * **Parent Relationships** – explicit hierarchical relationships shown in the image
 
-Return the results in a structured format.`;
+Return all extracted information in a clear, structured format.`;
 
 const Task = z.object({
     id: z.string(),
@@ -152,7 +152,7 @@ async function handoffToOrchestrationAgent({
 }) {
     "use step";
     const client = createClient<typeof registry>(env.BETTER_AUTH_URL);
-    const orchestrator = await client.orchestrator.create(workflowId, {
+    await client.orchestrator.create(workflowId, {
         input: {
             graph,
             userId,
