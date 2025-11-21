@@ -77,6 +77,8 @@ export const orchestrator = actor({
         }
 
         console.log(`orchestrator started for user ${c.state.userId}`);
+        // @ts-expect-error: type signatures are sufficiently close
+        // but fail to alias due to a private property
         executeAllReadyTasks(c);
     },
 
