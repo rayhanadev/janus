@@ -14,7 +14,8 @@ export const env = createEnv({
         MICROSOFT_CLIENT_ID: z.string().min(1),
         MICROSOFT_CLIENT_SECRET: z.string().min(1),
         NODE_ENV: z.string().default("development"),
-        REDIS_URL: z.url(),
+        REDIS_REST_URL: z.url(),
+        REDIS_REST_TOKEN: z.string().min(1),
         S2_ACCESS_TOKEN: z.string().min(1),
         SUPERMEMORY_API_KEY: z.string().min(1),
     },
@@ -38,6 +39,7 @@ export const env = createEnv({
         NEXT_PUBLIC_RIVET_TOKEN: process.env.NEXT_PUBLIC_RIVET_TOKEN,
         NEXT_PUBLIC_RIVET_NAMESPACE: process.env.NEXT_PUBLIC_RIVET_NAMESPACE,
         NODE_ENV: process.env.NODE_ENV,
-        REDIS_URL: process.env.REDIS_URL,
+        REDIS_REST_URL: process.env.REDIS_REST_URL,
+        REDIS_REST_TOKEN: process.env.REDIS_REST_TOKEN,
     },
 });
